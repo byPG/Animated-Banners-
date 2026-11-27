@@ -281,12 +281,3 @@ i {
   transform: skewX(-10deg) translateX(100%);
   transition: transform 1s ease-out;
 }
-
-/* #ctaArrow {
-  position: absolute;
-  top: 50%;
-  right: 10px;
-  transform: translateY(-50%);
-  width: 15px;
-  height: 15px;
-} */
