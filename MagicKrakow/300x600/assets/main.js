@@ -17,6 +17,8 @@ const setup = () => {
     gsap.set("#mainImg", {scale: 1.1});
     gsap.set("#cta", {scale: 0});
     gsap.set("#subTxt", {x: -300});
+    // Headline lines start below their masks (150% = safely out of sight)
+    gsap.set(".masked-line > span > span", {yPercent: 150});
     gsap.set("#sl", {opacity: 0});
 };
 const animation = tl => {
@@ -30,7 +32,7 @@ const animation = tl => {
     /* 🎞️ PLAY ANIMATION */
     .to("#mainImg", {y: 150, scale:1, duration: 4, ease: "sine.in"}, "INTRO+=0.3" )
     .to("#objectSvg", {duration: .7, x: 0, y: -135, ease:"power1.in"},"INTRO+=0.5" )
-    .to(".masked-line > span > span", {yPercent: -95, ease: "circ.out", duration: 0.5 , stagger: 0.15}, "HEADLINE" )
+    .to(".masked-line > span > span", {yPercent: 0, ease: "circ.out", duration: 0.5 , stagger: 0.15}, "HEADLINE" )
     .to("#objectSvg", {duration: .7, y: -80, ease:"power1.out"},"SUBLINE" )
     .to("#subTxt", {x: 0, y: 0, rotation: 0, opacity: 1}, "SUBLINE+=0.3" )
     .to("#objectSvg", {duration: .7, y: -20, ease: "power1.inOut"},"SUBLINE+=0.7" )
@@ -57,12 +59,6 @@ const fillFromData = (selector, apply) => {
     });
 };
 
-// Splits the element's content on <br> and wraps each line in the HTML returned by `wrapLine`
-const wrapLines = (el, wrapLine) => {
-    el.innerHTML = el.innerHTML.split("<br>").map(wrapLine).join("");
-};
-
-
 /* ---------- Content preparation ---------- */
 // Inserts an <img> with the SVG (path from `data`) into every element whose id contains "Svg"
 const preloadSVGs = () => {
@@ -80,7 +76,7 @@ const populateData = () => {
     });
 };
 
-// Sets the background image and prepares the HTML structure for text animations
+// Sets the background image and builds the masks for the headline
 const setLayout = () => {
     // Banner background (image from data.mainImg)
     const bgImage = data?.mainImg;
@@ -88,18 +84,15 @@ const setLayout = () => {
         document.getElementById("mainImg").style.backgroundImage = `url('${bgImage}')`;
     }
 
-    // .line-by-line: each line (split on <br>) goes into its own <span>,
-    // so it can be animated separately, e.g. .to(".line-by-line > span", {...})
-    const lineByLine = document.querySelector(".line-by-line");
-    if (lineByLine) {
-        wrapLines(lineByLine, line => `<span style="display: inline-block;">${line}</span>`);
-    }
-
-    // .masked-line: each line gets two nested <span>s (mask + moving text),
-    // so the text can slide out from under the mask (styles in styles.css)
+    // .masked-line: split the text on <br> and wrap every line in two nested <span>s:
+    // the outer one is the mask, the inner one is the text that slides in from below
+    // (styles in styles.css, slide-in animation in animation())
     const maskedLine = document.querySelector(".masked-line");
     if (maskedLine) {
-        wrapLines(maskedLine, line => `<span><span>${line}</span></span>`);
+        maskedLine.innerHTML = maskedLine.innerHTML
+            .split("<br>")
+            .map(line => `<span><span>${line}</span></span>`)
+            .join("");
     }
 };
 

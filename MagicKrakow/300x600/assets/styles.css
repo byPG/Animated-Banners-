@@ -114,23 +114,28 @@ img {
 }
 
 /* ---------- Masked lines ---------- */
-/* Each line: the outer <span> is the mask, the inner one starts shifted down
-   and slides into view via the GSAP animation */
+/* JS wraps every line in two spans:
+   outer <span> = the mask (clips everything outside of it)
+   inner <span> = the text, which GSAP slides up from below the mask */
 .masked-line {
   display: flex;
   flex-direction: column;
+  align-items: flex-start; /* each mask is only as wide as its line, so long words are never cut */
 }
 
 .masked-line > span {
-  display: inline-block;
-  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  display: block;
+  white-space: nowrap;
+  /* The mask is slightly bigger than the line box (top, right, bottom, left).
+     This leaves room for accents, italic overhang and descenders (p, y, j, ą, ę).
+     If something is still cut, increase these values (in em). */
+  clip-path: inset(-0.1em -0.2em -0.2em -0.2em);
   margin-left: var(--line-gap);
   margin-bottom: var(--line-gap);
 }
 
 .masked-line > span > span {
-  display: inline-block;
-  transform: translateY(100%);
+  display: block;
 }
 
 /* ---------- Fonts ---------- */
