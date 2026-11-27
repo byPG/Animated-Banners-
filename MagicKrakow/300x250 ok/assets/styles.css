@@ -1,0 +1,295 @@
+/* =========================================================
+   FORMAT SETTINGS - 300x250
+   Layout assumed: text panel on the left, photo on the right,
+   logo in the top-left corner. Everything that depends on the
+   banner size lives here, so a new format = edit only this block.
+   ========================================================= */
+:root {
+  /* Banner size */
+  --banner-w: 300px;
+  --banner-h: 250px;
+  --left-align: 10px;
+  --text-w: 160px; /* width of the left text column */
+
+  /* Colors */
+  --banner-bg: #000;
+  --cta-bg: #fff;
+  --cta-color: #233fcf;
+  --txt-color: #fff;
+
+  /* Images */
+  --main-img-w: var(--banner-w);
+  --main-img-h: var(--banner-h);
+  --main-img-fit: cover;
+  --main-img-pos: center;
+
+  /* Logo */
+  --logo-w: 90px;
+  --logo-h: 34px;
+  --logo-left: 16px;
+
+  /* Vertical positions (top) */
+  --main-txt-top: 45px;
+  --sub-txt-top: 142px;
+  --cta-top: 195px;
+  --legal-txt-top: 238px;
+
+  /* Horizontal offset of the headline (it has an extra --line-gap margin inside) */
+  --main-txt-left: 15px;
+
+  /* Font sizes and line heights */
+  --fs-xs: 10px;
+  --lh-xs: 10px;
+  --fs-md: 14px;
+  --lh-md: 16px;
+  --fs-lg: 20px;
+  --lh-lg: 24px;
+  --fs-xl: 30px;
+  --lh-xl: 34px;
+  --main-txt-fs: 22px;
+  --main-txt-lh: 26px;
+  --sub-txt-fs: 13px;
+  --sub-txt-lh: 16px;
+
+  /* Gap between lines in .masked-line */
+  --line-gap: 3px;
+
+  /* CTA */
+  --cta-w: 136px;
+  --cta-h: 32px;
+  --cta-fs: 14px;
+}
+
+/* ---------- Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* All divs and images are absolutely positioned relative to the banner */
+div,
+img {
+  position: absolute;
+}
+
+/* ---------- Banner ---------- */
+.bannerSize {
+  width: var(--banner-w);
+  height: var(--banner-h);
+}
+
+#banner {
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--banner-bg);
+  color: #000;
+  transform-style: preserve-3d;
+  perspective: 500px;
+}
+
+/* Banner border; pointer-events: none so it doesn't block clicks */
+#banner:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #000;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* ---------- Utilities ---------- */
+.full-size {
+  width: 100%;
+  height: 100%;
+}
+
+.flex-centered {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.origin-top-left {
+  transform-origin: top left;
+}
+
+/* ---------- Masked lines ---------- */
+/* Each line: the outer <span> is the mask, the inner one starts shifted down
+   and slides into view via the GSAP animation */
+.masked-line {
+  display: flex;
+  flex-direction: column;
+}
+
+.masked-line > span {
+  display: inline-block;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  margin-left: var(--line-gap);
+  margin-bottom: var(--line-gap);
+}
+
+.masked-line > span > span {
+  display: inline-block;
+  transform: translateY(100%);
+}
+
+/* ---------- Fonts ---------- */
+@font-face {
+  font-family: "Noto Sans Display";
+  src: url("/assets/noto-sans-display-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Display";
+  src: url("/assets/noto-sans-display-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Display";
+  src: url("/assets/noto-sans-display-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ---------- Text styles ---------- */
+.fs-xs {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+}
+.fs-md {
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+}
+.fs-xl {
+  font-size: var(--fs-xl);
+  line-height: var(--lh-xl);
+}
+
+.ff-regular {
+  font-family: "Noto Sans Display", sans-serif;
+}
+
+.ff-medium {
+  font-family: "Noto Sans Display", sans-serif;
+  font-weight: 500;
+}
+
+.ff-bold {
+  font-family: "Noto Sans Display", sans-serif;
+  font-weight: 900;
+}
+
+/* Text in <i> (e.g. "dalej.") uses the Noto Sans Display italic */
+i {
+  font-family: "Noto Sans Display", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+}
+
+/* ---------- Banner elements ---------- */
+#mainImg {
+  top: 0;
+  left: 0;
+  width: var(--main-img-w);
+  height: var(--main-img-h);
+  background-size: var(--main-img-fit);
+  background-position: var(--main-img-pos);
+  background-repeat: no-repeat;
+}
+
+#objectSvg {
+  top: 0;
+  left: 0;
+  width: var(--banner-w);
+  height: var(--banner-h);
+}
+
+#logoSvg {
+  top: 0;
+  left: var(--logo-left);
+  width: var(--logo-w);
+  height: var(--logo-h);
+  backface-visibility: hidden;
+}
+
+#mainTxt {
+  color: var(--txt-color);
+  top: var(--main-txt-top);
+  left: 9px;
+  width: var(--text-w);
+  font-size: var(--main-txt-fs);
+  line-height: var(--main-txt-lh);
+}
+
+#subTxt {
+  color: var(--txt-color);
+  top: var(--sub-txt-top);
+  left: var(--left-align);
+  font-size: var(--sub-txt-fs);
+  line-height: var(--sub-txt-lh);
+}
+
+#legalTxt {
+  top: var(--legal-txt-top);
+  left: var(--left-align);
+  width: var(--text-w);
+}
+
+/* ---------- CTA ---------- */
+#cta {
+  top: var(--cta-top);
+  left: var(--left-align);
+  width: var(--cta-w);
+  height: var(--cta-h);
+}
+
+#ctaTxt {
+  min-width: var(--cta-w);
+  font-size: var(--cta-fs);
+  font-weight: bold;
+  line-height: var(--cta-h);
+  background-color: var(--cta-bg);
+  color: var(--cta-color);
+  border-radius: 999px;
+}
+
+/* Shine effect on the CTA when hovering over the banner (pure CSS, no JS) */
+.shine-mask {
+  overflow: hidden;
+  border-radius: 9999px;
+  mix-blend-mode: plus-lighter;
+}
+
+.shine {
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 25%,
+    rgba(255, 255, 255, 0.7) 50%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  transform: skewX(-10deg) translateX(-100%);
+}
+
+#banner:hover #cta .shine {
+  transform: skewX(-10deg) translateX(100%);
+  transition: transform 1s ease-out;
+}
+
+/* #ctaArrow {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+} */

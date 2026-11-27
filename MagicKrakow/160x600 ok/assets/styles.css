@@ -1,0 +1,270 @@
+/* =========================================================
+   FORMAT SETTINGS - change these values for a new banner size
+   ========================================================= */
+:root {
+  /* Banner size */
+  --banner-w: 160px;
+  --banner-h: 600px;
+  --left-align: 10px;
+  --text-w: calc(
+    var(--banner-w) - 2 * var(--left-align)
+  ); /* width of text blocks */
+
+  /* Colors */
+  --banner-bg: #000;
+  --cta-bg: #fff;
+  --cta-color: #233fcf;
+  --txt-color: #fff;
+
+  /* Images */
+  --main-img-h: 254px;
+  --logo-w: 102px;
+  --logo-h: 40px;
+
+  /* Vertical positions (top) */
+  --main-txt-top: 320px;
+  --sub-txt-top: 450px;
+  --cta-top: 540px;
+  --legal-txt-top: 531px;
+
+  /* Font sizes and line heights */
+  --fs-xs: 10px;
+  --lh-xs: 10px;
+  --fs-md: 14px;
+  --lh-md: 16px;
+  --fs-lg: 20px;
+  --lh-lg: 24px;
+  --fs-xl: 30px;
+  --lh-xl: 34px;
+
+  /* Gap between lines in .masked-line */
+  --line-gap: 3px;
+
+  /* CTA */
+  --cta-w: 136px;
+  --cta-h: 35px;
+  --cta-fs: 15px;
+}
+
+/* ---------- Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* All divs and images are absolutely positioned relative to the banner */
+div,
+img {
+  position: absolute;
+}
+
+/* ---------- Banner ---------- */
+.bannerSize {
+  width: var(--banner-w);
+  height: var(--banner-h);
+}
+
+#banner {
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--banner-bg);
+  color: #000;
+  transform-style: preserve-3d;
+  perspective: 500px;
+}
+
+/* Banner border; pointer-events: none so it doesn't block clicks */
+#banner:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #000;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* ---------- Utilities ---------- */
+.full-size {
+  width: 100%;
+  height: 100%;
+}
+
+.flex-centered {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.origin-top-left {
+  transform-origin: top left;
+}
+
+/* ---------- Masked lines ---------- */
+/* Each line: the outer <span> is the mask, the inner one starts shifted down
+   and slides into view via the GSAP animation */
+.masked-line {
+  display: flex;
+  flex-direction: column;
+}
+
+.masked-line > span {
+  display: inline-block;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  margin-left: var(--line-gap);
+  margin-bottom: var(--line-gap);
+}
+
+.masked-line > span > span {
+  display: inline-block;
+  transform: translateY(100%);
+}
+
+/* ---------- Fonts ---------- */
+@font-face {
+  font-family: "Noto Sans Display";
+  src: url("/assets/noto-sans-display-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Display";
+  src: url("/assets/noto-sans-display-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Display";
+  src: url("/assets/noto-sans-display-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ---------- Text styles ---------- */
+.fs-xs {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+}
+.fs-md {
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+}
+.fs-xl {
+  font-size: var(--fs-xl);
+  line-height: var(--lh-xl);
+}
+
+.ff-regular {
+  font-family: "Noto Sans Display", sans-serif;
+}
+
+.ff-medium {
+  font-family: "Noto Sans Display", sans-serif;
+  font-weight: 500;
+}
+
+.ff-bold {
+  font-family: "Noto Sans Display", sans-serif;
+  font-weight: 900;
+}
+
+/* Text in <i> (e.g. "directo") uses the PP Eiko italic */
+i {
+  font-family: "Noto Sans Display", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+}
+
+/* ---------- Banner elements ---------- */
+#mainImg {
+  top: 0;
+  left: 0;
+  width: 160px;
+  height: 760px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+#objectSvg {
+  top: 0;
+  left: 0;
+  width: var(--banner-w);
+  height: var(--banner-h);
+}
+
+#logoSvg {
+  top: 0;
+  left: 16px;
+  width: var(--logo-w);
+  height: var(--logo-h);
+  backface-visibility: hidden;
+}
+
+#mainTxt {
+  color: var(--txt-color);
+  top: var(--main-txt-top);
+  left: 9px;
+  width: var(--text-w);
+  font-size: 25px;
+}
+
+#subTxt {
+  color: var(--txt-color);
+  top: var(--sub-txt-top);
+  left: var(--left-align);
+  font-size: 16px;
+  line-height: 20px;
+}
+
+#legalTxt {
+  top: var(--legal-txt-top);
+  left: var(--left-align);
+  width: var(--text-w);
+}
+
+/* ---------- CTA ---------- */
+#cta {
+  top: var(--cta-top);
+  left: var(--left-align);
+  width: var(--cta-w);
+  height: var(--cta-h);
+}
+
+#ctaTxt {
+  min-width: var(--cta-w);
+  font-size: var(--cta-fs);
+  font-weight: bold;
+  line-height: var(--cta-h);
+  background-color: var(--cta-bg);
+  color: var(--cta-color);
+  border-radius: 999px;
+}
+
+/* Shine effect on the CTA when hovering over the banner (pure CSS, no JS) */
+.shine-mask {
+  overflow: hidden;
+  border-radius: 9999px;
+  mix-blend-mode: plus-lighter;
+}
+
+.shine {
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 25%,
+    rgba(255, 255, 255, 0.7) 50%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  transform: skewX(-10deg) translateX(-100%);
+}
+
+#banner:hover #cta .shine {
+  transform: skewX(-10deg) translateX(100%);
+  transition: transform 1s ease-out;
+}
