@@ -1,8 +1,5 @@
 /* =========================================================
-   FORMAT SETTINGS - 300x250
-   Layout assumed: text panel on the left, photo on the right,
-   logo in the top-left corner. Everything that depends on the
-   banner size lives here, so a new format = edit only this block.
+   FORMAT SETTINGS - change these values for a new banner size
    ========================================================= */
 :root {
   /* Banner size */
