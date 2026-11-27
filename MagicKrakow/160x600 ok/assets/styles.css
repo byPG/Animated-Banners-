@@ -6,9 +6,7 @@
   --banner-w: 160px;
   --banner-h: 600px;
   --left-align: 10px;
-  --text-w: calc(
-    var(--banner-w) - 2 * var(--left-align)
-  ); /* width of text blocks */
+  --text-w: calc(var(--banner-w) - 2 * var(--left-align));
 
   /* Colors */
   --banner-bg: #000;

@@ -13,7 +13,8 @@ const data = {
 
 /*Animation*/
 const setup = () => {
-    gsap.set("#objectSvg", {scale: 2.3, x: -595, y: 121});
+    gsap.set("#objectSvg", {x: -350, y: -350});
+    gsap.set("#mainImg", {scale: 1.1});
     gsap.set("#cta", {scale: 0});
     gsap.set("#subTxt", {x: -300});
     gsap.set("#sl", {opacity: 0});
@@ -22,38 +23,24 @@ const animation = tl => {
     tl
     // Each label marks the time where that step actually starts
     .addLabel("INTRO", 0)
-    .addLabel("HEADLINE", 1)
-    .addLabel("SUBLINE", 1.5)
-    .addLabel("CTA", 2.5)
+    .addLabel("HEADLINE", 1.2)
+    .addLabel("SUBLINE", 2)
+    .addLabel("CTA", 3.2)
 
     /* 🎞️ PLAY ANIMATION */
-    .to("#mainImg", {y: 175, x:-20, scale:.72, duration: 10, ease: "sine.in"}, "FRAME1_ENTER" )
-    .to("#objectSvg", {delay:0,duration: .3, x: -482, ease:"power1.in"},"FRAME2_ENTER" )
-    .to("#objectSvg", {delay:0,duration: .5, scale: 3, x: -600, y: 305, ease:"power1.out"},">" )
-    .to(".masked-line > span > span", {yPercent: -100, ease: "circ.out", duration: 0.5 , stagger: 0.15}, "FRAME2_ENTER+=.5" )
-    .to("#objectSvg", {delay:0, duration: .7, scale: 3, x: -600, y: 384, ease: "power1.inOut"},"FRAME3_ENTER" )
-    .to("#subTxt", {x: 0, y: 0, rotation: 0, opacity: 1}, "FRAME3_ENTER+=0.3" )
-    .to("#objectSvg", {delay:0, duration: .7, scale: 3, x: -600, y: 435, ease: "power1.inOut"},"FRAME4_ENTER" )
-    .to("#sl", {opacity: 1}, "FRAME4_ENTER+=0.5" )
-    .to("#cta", {xPercent: 0, yPercent: 0, scale: 1, rotation: 0, opacity: 1}, "FRAME4_ENTER+=0.7" )
+    .to("#mainImg", {y: 150, scale:1, duration: 4, ease: "sine.in"}, "INTRO+=0.3" )
+    .to("#objectSvg", {duration: .7, x: 0, y: -135, ease:"power1.in"},"INTRO+=0.5" )
+    .to(".masked-line > span > span", {yPercent: -95, ease: "circ.out", duration: 0.5 , stagger: 0.15}, "HEADLINE" )
+    .to("#objectSvg", {duration: .7, y: -80, ease:"power1.out"},"SUBLINE" )
+    .to("#subTxt", {x: 0, y: 0, rotation: 0, opacity: 1}, "SUBLINE+=0.3" )
+    .to("#objectSvg", {duration: .7, y: -20, ease: "power1.inOut"},"SUBLINE+=0.7" )
+    .to("#cta", {xPercent: 0, yPercent: 0, scale: 1, rotation: 0, opacity: 1}, "CTA" )
     .to("#cta", {keyframes:{
         "0%":{scale: 1},
         "50%":{scale: 1.05},
         "100%":{scale: 1}
     }, ease:"power1.inOut",repeat: 1, duration:0.5 }, ">" )
-    //.call(onHover, ["grow"], ">")
-    /** */
 }; 
-/**
- * Text sizing automation
- * dictionary has the length as key and an object with font-size and line-height
- */
-const lineByLineDict = {
-    "999": {fs: 24, lh: 30}
-}
-const subDict = {
-    "999" : {fs: 20, lh: 20}
-}
 
 /* Code */
 

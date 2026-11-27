@@ -4,7 +4,7 @@
 :root {
   /* Banner size */
   --banner-w: 300px;
-  --banner-h: 250px;
+  --banner-h: 600px;
   --left-align: 10px;
   --text-w: 160px; /* width of the left text column */
 
@@ -26,9 +26,9 @@
   --logo-left: 16px;
 
   /* Vertical positions (top) */
-  --main-txt-top: 45px;
-  --sub-txt-top: 142px;
-  --cta-top: 195px;
+  --main-txt-top: 50px;
+  --sub-txt-top: 180px;
+  --cta-top: 240px;
   --legal-txt-top: 238px;
 
   /* Horizontal offset of the headline (it has an extra --line-gap margin inside) */
@@ -43,10 +43,10 @@
   --lh-lg: 24px;
   --fs-xl: 30px;
   --lh-xl: 34px;
-  --main-txt-fs: 22px;
-  --main-txt-lh: 26px;
-  --sub-txt-fs: 13px;
-  --sub-txt-lh: 16px;
+  --main-txt-fs: 34px;
+  --main-txt-lh: 36px;
+  --sub-txt-fs: 16px;
+  --sub-txt-lh: 20px;
 
   /* Gap between lines in .masked-line */
   --line-gap: 3px;

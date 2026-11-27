@@ -38,16 +38,7 @@ const animation = tl => {
         "100%":{scale: 1}
     }, ease:"power1.inOut",repeat: 1, duration:0.5 }, ">" )
 }; 
-/**
- * Text sizing automation
- * dictionary has the length as key and an object with font-size and line-height
- */
-const lineByLineDict = {
-    "999": {fs: 24, lh: 30}
-}
-const subDict = {
-    "999" : {fs: 20, lh: 20}
-}
+
 /* Code */
 
 // For every element matching the selector, looks up the entry in `data` with the same id.
