@@ -31,11 +31,11 @@ const animation = tl => {
 
     /* 🎞️ PLAY ANIMATION */
     .to("#mainImg", {y: 150, scale:1, duration: 4, ease: "sine.in"}, "INTRO+=0.3" )
-    .to("#objectSvg", {duration: .7, x: 0, y: -135, ease:"power1.in"},"INTRO+=0.5" )
+    .to("#objectSvg", {duration: .7, x: 0, y: -55, ease:"power1.in"},"INTRO+=0.5" )
     .to(".masked-line > span > span", {yPercent: 0, ease: "circ.out", duration: 0.5 , stagger: 0.15}, "HEADLINE" )
-    .to("#objectSvg", {duration: .7, y: -80, ease:"power1.out"},"SUBLINE" )
+    .to("#objectSvg", {duration: .7, y: -10, ease:"power1.out"},"SUBLINE" )
     .to("#subTxt", {x: 0, y: 0, rotation: 0, opacity: 1}, "SUBLINE+=0.3" )
-    .to("#objectSvg", {duration: .7, y: -20, ease: "power1.inOut"},"SUBLINE+=0.7" )
+    .to("#objectSvg", {duration: .7, scale: 1.25, y: 65, ease: "power1.inOut"},"SUBLINE+=0.7" )
     .to("#cta", {xPercent: 0, yPercent: 0, scale: 1, rotation: 0, opacity: 1}, "CTA" )
     .to("#cta", {keyframes:{
         "0%":{scale: 1},
