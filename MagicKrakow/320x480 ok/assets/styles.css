@@ -83,6 +83,7 @@ img {
   color: #000;
   transform-style: preserve-3d;
   perspective: 500px;
+  -webkit-tap-highlight-color: transparent; /* no flash on tap (mobile) */
 }
 
 /* Banner border; pointer-events: none so it doesn't block clicks */
