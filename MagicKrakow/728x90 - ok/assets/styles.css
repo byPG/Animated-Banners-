@@ -234,7 +234,7 @@ i {
 #mainTxt {
   color: var(--txt-color);
   top: var(--main-txt-top);
-  left: 90px;
+  left: 80px;
   width: var(--text-w);
   font-size: var(--fs-lg);
   line-height: var(--lh-lg);
@@ -244,7 +244,7 @@ i {
   color: var(--txt-color);
   top: var(--sub-txt-top);
   left: 550px;
-  font-size: var(--sub-txt-fs);
+  font-size: 14px;
   line-height: var(--sub-txt-lh);
 }
 

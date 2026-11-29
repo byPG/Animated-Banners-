@@ -28,7 +28,7 @@ const animation = tl => {
     .addLabel("CTA", 3.2)
 
     .to("#mainImg", {scale: 1, ease: "sine.out", duration: data.duration}, "INTRO+=0.3" )
-    .to("#leftSvg", {x: 0}, "HEADLINE+=0.5" )
+    .to("#leftSvg", {x: -10}, "HEADLINE+=0.5" )
     .to("#rightSvg", {x: 480}, "HEADLINE+=0.5" )
     .to(".masked-line > span > span", {yPercent: 0, ease: "circ.out", duration: 0.5 , stagger: 0.15}, "HEADLINE+=1" )
     .to("#subTxt", {x: 0, y: 0, opacity: 1}, "SUBLINE+=0.5" )

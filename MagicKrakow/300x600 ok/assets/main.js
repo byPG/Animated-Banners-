@@ -14,7 +14,7 @@ const data = {
 /*Animation*/
 const setup = () => {
     gsap.set("#objectSvg", {x: -350, y: -350});
-    gsap.set("#mainImg", {scale: 1.1});
+    gsap.set("#mainImg", {scale: 1.5, y:-120});
     gsap.set("#cta", {scale: 0});
     gsap.set("#subTxt", {x: -300});
     // Headline lines start below their masks (150% = safely out of sight)
@@ -25,13 +25,12 @@ const animation = tl => {
     tl
     // Each label marks the time where that step actually starts
     .addLabel("INTRO", 0)
-    .addLabel("HEADLINE", 1.2)
+    .addLabel("HEADLINE", 1)
     .addLabel("SUBLINE", 2)
     .addLabel("CTA", 3.2)
 
-    /* 🎞️ PLAY ANIMATION */
-    .to("#mainImg", {y: 150, scale:1, duration: 4, ease: "sine.in"}, "INTRO+=0.3" )
-    .to("#objectSvg", {duration: .7, x: 0, y: -135, ease:"power1.in"},"INTRO+=0.5" )
+    .to("#mainImg", {y:-35, scale: 1.4, duration: 4, ease: "sine.in"}, "INTRO+=0.3" )
+    .to("#objectSvg", {duration: .4, x: 0, y: -130, ease:"power1.in"},"INTRO+=0.3" )
     .to(".masked-line > span > span", {yPercent: 0, ease: "circ.out", duration: 0.5 , stagger: 0.15}, "HEADLINE" )
     .to("#objectSvg", {duration: .7, y: -80, ease:"power1.out"},"SUBLINE" )
     .to("#subTxt", {x: 0, y: 0, rotation: 0, opacity: 1}, "SUBLINE+=0.3" )

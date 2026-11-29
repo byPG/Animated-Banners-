@@ -15,15 +15,22 @@
   --txt-color: #fff;
 
   /* Images */
-  --main-img-h: 254px;
+  --main-img-w: 160px;
+  --main-img-h: 760px;
+  --main-img-fit: contain;
+  --main-img-pos: 0 0;
+
+  /* Logo */
   --logo-w: 102px;
   --logo-h: 40px;
+  --logo-left: 16px;
 
   /* Vertical positions (top) */
   --main-txt-top: 320px;
-  --sub-txt-top: 450px;
+  --sub-txt-top: 445px;
   --cta-top: 540px;
   --legal-txt-top: 531px;
+  --main-txt-left: 9px;
 
   /* Font sizes and line heights */
   --fs-xs: 10px;
@@ -215,7 +222,7 @@ i {
   top: var(--main-txt-top);
   left: 9px;
   width: var(--text-w);
-  font-size: 25px;
+  font-size: 22px;
 }
 
 #subTxt {

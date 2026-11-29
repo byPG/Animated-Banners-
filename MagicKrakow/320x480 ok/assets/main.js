@@ -12,7 +12,7 @@ const data = {
 /*Animation*/
 const setup = () => {
     gsap.set("#objectSvg", {x: -350, y: -350});
-    gsap.set("#mainImg", {scale: 1.1});
+    gsap.set("#mainImg", {scale: 1.2});
     gsap.set("#cta", {scale: 0});
     gsap.set("#subTxt", {x: -300});
     // Headline lines start below their masks (150% = safely out of sight)
@@ -28,7 +28,7 @@ const animation = tl => {
     .addLabel("SUBLINE", 2)
     .addLabel("CTA", 3.2)
 
-    .to("#mainImg", {y: 150, scale:1, duration: 4, ease: "sine.in"}, "INTRO+=0.3" )
+    .to("#mainImg", {y: 50, scale:1, duration: 4, ease: "sine.in"}, "INTRO+=0.3" )
     .to("#objectSvg", {duration: .7, x: 0, y: -55, ease:"power1.in"},"INTRO+=0.5" )
     .to(".masked-line > span > span", {yPercent: 0, ease: "circ.out", duration: 0.5 , stagger: 0.15}, "HEADLINE" )
     .to("#objectSvg", {duration: .7, y: -10, ease:"power1.out"},"SUBLINE" )
@@ -43,7 +43,6 @@ const animation = tl => {
 }; 
 
 /* Code */
-
 // For every element matching the selector, looks up the entry in `data` with the same id.
 // If found - calls `apply(el, value)`, otherwise warns in the console.
 const fillFromData = (selector, apply) => {
