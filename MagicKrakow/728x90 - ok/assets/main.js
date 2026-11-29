@@ -7,7 +7,7 @@ const data = {
     mainTxt: "Wysiądź<br> przystanek <i style=\"font-weight: 400; font-style: italic;\">dalej.</i>",
     subTxt: "Odkryj miejsca, <br> które zwykle mijasz.",
     ctaTxt: "Zobacz trasę",
-    duration: 6
+    duration: 10
 };
 
 /* Animation */
@@ -24,15 +24,15 @@ const animation = tl => {
     tl
     .addLabel("INTRO", 0)
     .addLabel("HEADLINE", 1.2)
-    .addLabel("SUBLINE", 2)
-    .addLabel("CTA", 3.2)
+    .addLabel("SUBLINE", 3)
+    .addLabel("CTA", 4)
 
     .to("#mainImg", {scale: 1, ease: "sine.out", duration: data.duration}, "INTRO+=0.3" )
-    .to("#leftSvg", {x: -10}, "HEADLINE+=0.5" )
+    .to("#leftSvg", {x: -10}, "HEADLINE+=0.3" )
     .to("#rightSvg", {x: 480}, "HEADLINE+=0.5" )
     .to(".masked-line > span > span", {yPercent: 0, ease: "circ.out", duration: 0.5 , stagger: 0.15}, "HEADLINE+=1" )
-    .to("#subTxt", {x: 0, y: 0, opacity: 1}, "SUBLINE+=0.5" )
-    .to("#cta", {scale: 1}, ">" )
+    .to("#subTxt", {x: 0, y: 0, opacity: 1, duration:0.8}, "SUBLINE" )
+    .to("#cta", {xPercent: 0, yPercent: 0, scale: 1, rotation: 0, opacity: 1}, "CTA" )
     .to("#cta", {keyframes:{
         "0%":{scale: 1},
         "50%":{scale: 1.05},

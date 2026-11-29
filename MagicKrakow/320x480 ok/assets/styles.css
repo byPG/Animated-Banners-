@@ -3,8 +3,8 @@
    ========================================================= */
 :root {
   /* Banner size */
-  --banner-w: 300px;
-  --banner-h: 600px;
+  --banner-w: 320px;
+  --banner-h: 480px;
   --left-align: 10px;
   --text-w: 160px; /* width of the left text column */
 

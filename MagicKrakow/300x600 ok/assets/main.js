@@ -9,8 +9,6 @@ const data = {
     duration: 10
 };
 
-
-
 /*Animation*/
 const setup = () => {
     gsap.set("#objectSvg", {x: -350, y: -350});
