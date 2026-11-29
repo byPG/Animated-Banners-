@@ -9,8 +9,6 @@ const data = {
     duration: 10
 };
 
-
-
 /*Animation*/
 const setup = () => {
     gsap.set("#objectSvg", {x: -350, y: -350});
@@ -21,6 +19,7 @@ const setup = () => {
     gsap.set(".masked-line > span > span", {yPercent: 150});
     gsap.set("#sl", {opacity: 0});
 };
+
 const animation = tl => {
     tl
     // Each label marks the time where that step actually starts
@@ -29,7 +28,6 @@ const animation = tl => {
     .addLabel("SUBLINE", 2)
     .addLabel("CTA", 3.2)
 
-    /* 🎞️ PLAY ANIMATION */
     .to("#mainImg", {y: 150, scale:1, duration: 4, ease: "sine.in"}, "INTRO+=0.3" )
     .to("#objectSvg", {duration: .7, x: 0, y: -55, ease:"power1.in"},"INTRO+=0.5" )
     .to(".masked-line > span > span", {yPercent: 0, ease: "circ.out", duration: 0.5 , stagger: 0.15}, "HEADLINE" )
