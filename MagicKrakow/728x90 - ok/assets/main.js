@@ -1,0 +1,174 @@
+/* Elements */
+const data = {
+    mainImg: "assets/img1.webp",
+    leftSvg: "assets/panel-lewy.svg",
+    rightSvg: "assets/panel-prawy.svg",
+    logoSvg: "assets/logo.svg",
+    mainTxt: "Wysiądź<br> przystanek <i style=\"font-weight: 400; font-style: italic;\">dalej.</i>",
+    subTxt: "Odkryj miejsca, <br> które zwykle mijasz.",
+    ctaTxt: "Zobacz trasę",
+    duration: 6
+};
+
+/* Animation */
+const setup = () => {
+    gsap.set("#mainImg", {scale: 1.1});
+    gsap.set("#leftSvg", {x:-728});
+    gsap.set("#rightSvg", {x:728});
+    gsap.set("#cta", {scale: 0});
+    gsap.set("#subTxt", {x: 728});
+    gsap.set(".masked-line > span > span", {yPercent: 150});
+};
+
+const animation = tl => {
+    tl
+    .addLabel("INTRO", 0)
+    .addLabel("HEADLINE", 1.2)
+    .addLabel("SUBLINE", 2)
+    .addLabel("CTA", 3.2)
+
+    .to("#mainImg", {scale: 1, ease: "sine.out", duration: data.duration}, "INTRO+=0.3" )
+    .to("#leftSvg", {x: 0}, "HEADLINE+=0.5" )
+    .to("#rightSvg", {x: 480}, "HEADLINE+=0.5" )
+    .to(".masked-line > span > span", {yPercent: 0, ease: "circ.out", duration: 0.5 , stagger: 0.15}, "HEADLINE+=1" )
+    .to("#subTxt", {x: 0, y: 0, opacity: 1}, "SUBLINE+=0.5" )
+    .to("#cta", {scale: 1}, ">" )
+    .to("#cta", {keyframes:{
+        "0%":{scale: 1},
+        "50%":{scale: 1.05},
+        "100%":{scale: 1}
+    }, ease:"power1.inOut",repeat: 1, duration:0.5 }, ">" )
+  
+}; 
+
+/* Code */
+
+// For every element matching the selector, looks up the entry in `data` with the same id.
+// If found - calls `apply(el, value)`, otherwise warns in the console.
+const fillFromData = (selector, apply) => {
+    document.querySelectorAll(selector).forEach(el => {
+        const value = data[el.id];
+        if (value !== undefined) {
+            apply(el, value);
+        } else {
+            console.warn(`No data found for <div id="${el.id}"></div>`);
+        }
+    });
+};
+
+/* ---------- Content preparation ---------- */
+// Inserts an <img> with the SVG (path from `data`) into every element whose id contains "Svg"
+const preloadSVGs = () => {
+    fillFromData("[id*=Svg]", (el, src) => {
+        const img = document.createElement("img");
+        img.src = src;
+        el.appendChild(img);
+    });
+};
+
+// Inserts text (HTML) from `data` into every element whose id contains "Txt" (mainTxt, subTxt, legalTxt, ctaTxt)
+const populateData = () => {
+    fillFromData("[id*=Txt]", (el, html) => {
+        el.innerHTML = html;
+    });
+};
+
+// Sets the background image and builds the masks for the headline
+const setLayout = () => {
+    // Banner background (image from data.mainImg)
+    const bgImage = data?.mainImg;
+    if (bgImage) {
+        document.getElementById("mainImg").style.backgroundImage = `url('${bgImage}')`;
+    }
+
+    // .masked-line: split the text on <br> and wrap every line in two nested <span>s:
+    // the outer one is the mask, the inner one is the text that slides in from below
+    // (styles in styles.css, slide-in animation in animation())
+    const maskedLine = document.querySelector(".masked-line");
+    if (maskedLine) {
+        maskedLine.innerHTML = maskedLine.innerHTML
+            .split("<br>")
+            .map(line => `<span><span>${line}</span></span>`)
+            .join("");
+    }
+};
+
+
+/* ---------- Animation start ---------- */
+
+// Sets the initial state, builds the GSAP timeline, forces its length and shows the banner
+const startAd = () => {
+    setup();
+
+    const tl = gsap.timeline();
+    animation(tl);
+
+    // Stretches/shrinks the timeline to data.duration (currently 10 s)
+    tl.duration(Number(data.duration));
+
+    // The banner starts hidden (visibility: hidden) to avoid FOUC
+    document.getElementById("banner").style.visibility = "visible";
+};
+
+
+// Hover effects: [effect] -> GSAP properties. An effect named "reset-<name>" restores the state on mouse out.
+const getHoverEffects = val => ({
+    grow:               { scale: val || 1.05 },
+    shrink:             { scale: val || 0.95 },
+    up:                 { y: val ? -val : -5 },
+    down:               { y: val || 5 },
+    "slide-arrow":      { x: val || 5 },
+    reset:              { x: 0, y: 0, scale: 1 },
+    "fade-out":         { opacity: 0 },
+    "reset-fade-out":   { opacity: 1 },
+    "fade-in":          { opacity: 1 },
+    "reset-fade-in":    { opacity: 0 },
+    pulse:              { scale: 1.1, repeat: 1, yoyo: true, duration: 0.1 },
+    saturate:           { filter: `saturate(${val || 0})` },
+    "reset-saturate":   { filter: "saturate(1)" },
+    bright:             { filter: `brightness(${val || 1.5})` },
+    "reset-bright":     { filter: "brightness(1)" },
+    hue:                { filter: `hue-rotate(${val ? val * 360 : 180}deg)` },
+    "reset-hue":        { filter: "hue-rotate(0deg)" },
+    invert:             { filter: `invert(${val || 1})` },
+    "reset-invert":     { filter: "invert(0)" }
+});
+
+
+// Attaches an animation of the element (default #cta) to mouse over/out of the click area
+const onHover = (type, selector, target, val) => {
+    const elem = selector || "#cta";
+    const effects = getHoverEffects(val);
+    const effect = effects[type] || effects.grow;
+    const resetEffect = effects[`reset-${type}`] || effects.reset;
+
+    const hover = gsap.timeline({ defaults: { duration: 0.3, ease: "power2.out" } });
+
+    // Assumes an element #clickarea (or the given target) that covers the whole banner
+    const clickArea = document.querySelector(target) || document.querySelector("#clickarea");
+
+    clickArea.addEventListener("mouseover", evt => {
+        evt.stopPropagation();
+        hover.to(elem, effect);
+    });
+    clickArea.addEventListener("mouseout", evt => {
+        evt.stopPropagation();
+        hover.to(elem, resetEffect);
+    });
+};
+
+/* ---------- Initialization ---------- */
+
+// Waits until the GSAP library (from the CDN) is available, then starts the animation
+const checkGSAPisReady = () => {
+    if (window.gsap) {
+        startAd();
+    } else {
+        setTimeout(checkGSAPisReady, 50);
+    }
+};
+
+preloadSVGs();
+populateData();
+setLayout();
+window.onload = checkGSAPisReady;
