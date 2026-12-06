@@ -10,7 +10,7 @@ const data = {
     mainTxt3: "Siup!",
     mainTxt4: "Woda.<br> Lód.<br> <span style='color: #ffc39b;'>Siup!</span>",
     dotSvg: "assets/kropka.svg",
-    subTxt: "Syrop malinowy<br> z limonką",
+    subTxt: "Syrop malinowy z limonką",
     ctaTxt: "Wybierz smak",
     duration: 12
 };
@@ -32,17 +32,17 @@ const animation = tl => {
     .addLabel("SUBLINE", 1.7)
     .addLabel("CTA", 3)
     
-    .to("#mainTxt", {x: 0, duration: 0.1, ease: "power.inOut"}, "INTRO")
-    .to("#mainTxt", {delay: 0.4, x: -160, duration: 0.1, ease: "power.inOut"})
-    .to("#mainTxt2", {x: 0, duration: 0.1, ease: "power.inOut"}, "INTRO2")
-    .to("#mainTxt2", {delay: 0.4, x: -160, duration: 0.1, ease: "power.inOut"})
-    .to("#mainTxt3", {x: 0, duration: 0.1, ease: "power.inOut"}, "INTRO3")
-    .to("#mainTxt3", {delay: 0.4, x: -160, duration: 0.1, ease: "power.inOut"})
+    .to("#mainTxt", {x: -130, duration: 0.1, ease: "power.inOut"}, "INTRO")
+    .to("#mainTxt", {delay: 0.4, x: -430, duration: 0.1, ease: "power.inOut"})
+    .to("#mainTxt2", {x: -130, duration: 0.1, ease: "power.inOut"}, "INTRO2")
+    .to("#mainTxt2", {delay: 0.4, x: -430, duration: 0.1, ease: "power.inOut"})
+    .to("#mainTxt3", {x: -130, duration: 0.1, ease: "power.inOut"}, "INTRO3")
+    .to("#mainTxt3", {delay: 0.4, x: -430, duration: 0.1, ease: "power.inOut"})
     .to(["#logoSvg"], {opacity: 0, duration: 0.1}, "INTRO3+=0.3")
     .to(["#mainTxt4", "#subTxt", "#mainIMG3"], {opacity: 1, duration: 0.2}, "HEADLINE")
-    // .to("#mainTxt.masked-line > span > span", {yPercent: -100, stagger: 0.15, duration: 0.3}, "FRAME2_ENTER+=0.5" )
-    // .to("#mainIMG2", {clipPath: "circle(150% at 50% 100%)", duration: 1}, "FRAME3_ENTER" )
-    // .to("#subTxt.masked-line > span > span", {yPercent: -100, stagger: 0.15, duration: 0.3}, "FRAME4_ENTER-=0.5" )
+    .to("#mainTxt.masked-line > span > span", {yPercent: -100, stagger: 0.15, duration: 0.3}, "FRAME2_ENTER+=0.5" )
+    .to("#mainIMG2", {clipPath: "circle(150% at 50% 100%)", duration: 1}, "FRAME3_ENTER" )
+    .to("#subTxt.masked-line > span > span", {yPercent: -100, stagger: 0.15, duration: 0.3}, "FRAME4_ENTER-=0.5" )
     .to("#cta", {scale: 1, duration: 0.3, ease: "back.out(1.5)"}, "SUBLINE" )
     .to("#cta", {keyframes:{
         "0%":{scale: 1},
