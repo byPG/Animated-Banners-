@@ -1,7 +1,7 @@
 /* Elements */
 const data = {
-    mainIMG1: "assets/img1.webp",
-    mainIMG2: "assets/img2.webp",
+    // mainIMG1: "assets/img1.webp",
+    // mainIMG2: "assets/img2.webp",
     mainIMG3: "assets/img3.webp",
     logoSvg: "assets/logo.svg", 
     captionTxt: "malinka + limonka",
@@ -9,7 +9,7 @@ const data = {
     mainTxt2: "Lód.",
     mainTxt3: "Siup!",
     mainTxt4: "Woda.<br> Lód.<br> <span style='color: #ffc39b;'>Siup!</span>",
-    dotSvg: "assets/kropka.svg",
+    // dotSvg: "assets/kropka.svg",
     subTxt: "Syrop malinowy<br> z limonką",
     ctaTxt: "Wybierz smak",
     duration: 12
