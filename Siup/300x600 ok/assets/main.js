@@ -40,9 +40,7 @@ const animation = tl => {
     .to("#mainTxt3", {delay: 0.4, x: -430, duration: 0.1, ease: "power.inOut"})
     .to(["#logoSvg"], {opacity: 0, duration: 0.1}, "INTRO3+=0.3")
     .to(["#mainTxt4", "#subTxt", "#mainIMG3"], {opacity: 1, duration: 0.2}, "HEADLINE")
-    // .to("#mainTxt.masked-line > span > span", {yPercent: -100, stagger: 0.15, duration: 0.3}, "HEADLINE+=0.2" )
     .to("#mainIMG2", {clipPath: "circle(150% at 50% 100%)", duration: 0.3}, "HEADLINE+=0.2" )
-    // .to("#subTxt.masked-line > span > span", {yPercent: -100, stagger: 0.15, duration: 0.3}, "SUBLINE" )
     .to("#cta", {scale: 1, duration: 0.3, ease: "back.out(1.5)"}, "CTA" )
     .to("#cta", {keyframes:{
         "0%":{scale: 1},
