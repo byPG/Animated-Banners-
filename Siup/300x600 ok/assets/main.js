@@ -30,7 +30,7 @@ const animation = tl => {
     .addLabel("INTRO3", 1)
     .addLabel("HEADLINE", 1.6)
     .addLabel("SUBLINE", 1.7)
-    .addLabel("CTA", 3)
+    .addLabel("CTA", 2)
     
     .to("#mainTxt", {x: -130, duration: 0.1, ease: "power.inOut"}, "INTRO")
     .to("#mainTxt", {delay: 0.4, x: -430, duration: 0.1, ease: "power.inOut"})
@@ -40,10 +40,10 @@ const animation = tl => {
     .to("#mainTxt3", {delay: 0.4, x: -430, duration: 0.1, ease: "power.inOut"})
     .to(["#logoSvg"], {opacity: 0, duration: 0.1}, "INTRO3+=0.3")
     .to(["#mainTxt4", "#subTxt", "#mainIMG3"], {opacity: 1, duration: 0.2}, "HEADLINE")
-    .to("#mainTxt.masked-line > span > span", {yPercent: -100, stagger: 0.15, duration: 0.3}, "FRAME2_ENTER+=0.5" )
-    .to("#mainIMG2", {clipPath: "circle(150% at 50% 100%)", duration: 1}, "FRAME3_ENTER" )
-    .to("#subTxt.masked-line > span > span", {yPercent: -100, stagger: 0.15, duration: 0.3}, "FRAME4_ENTER-=0.5" )
-    .to("#cta", {scale: 1, duration: 0.3, ease: "back.out(1.5)"}, "SUBLINE" )
+    // .to("#mainTxt.masked-line > span > span", {yPercent: -100, stagger: 0.15, duration: 0.3}, "HEADLINE+=0.2" )
+    .to("#mainIMG2", {clipPath: "circle(150% at 50% 100%)", duration: 0.3}, "HEADLINE+=0.2" )
+    // .to("#subTxt.masked-line > span > span", {yPercent: -100, stagger: 0.15, duration: 0.3}, "SUBLINE" )
+    .to("#cta", {scale: 1, duration: 0.3, ease: "back.out(1.5)"}, "CTA" )
     .to("#cta", {keyframes:{
         "0%":{scale: 1},
         "50%":{scale: 1.05},
