@@ -462,7 +462,6 @@ sup {
   height: 100%;
   text-align: center;
   white-space: nowrap;
-  text-transform: capitalize;
   font-size: var(--cta-fs);
   font-weight: 400;
   font-family: var(--FF_bold);

@@ -395,7 +395,6 @@ sup {
 }
 
 #ctaTxt {
-  text-transform: capitalize;
   font-size: 16px;
   font-weight: 400;
   font-family: var(--FF_bold);
