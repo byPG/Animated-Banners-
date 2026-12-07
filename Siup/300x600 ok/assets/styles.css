@@ -1,16 +1,55 @@
-.bannerSize {
-  width: 300px;
-  height: 600px;
-}
-
+/* =========================================================
+   FORMAT SETTINGS - change these values for a new banner size
+   (same variable names as in the other formats)
+   ========================================================= */
 :root {
-  --textColor: #000000;
-  --bgColor: #052f33;
+  /* Banner size */
+  --banner-w: 300px;
+  --banner-h: 600px;
+  --left-align: 10px;
 
+  /* Colors */
+  --banner-bg: #052f33;
+  --txt-color: #e9fff3;
+  --accent-color: #ffc39b;
+  --cta-bg: #ffb58b;
+  --cta-color: #000;
+
+  /* Fonts */
   --FF_regular: "Barlow Condensed", sans-serif;
   --FF_medium: "Barlow Condensed", sans-serif;
   --FF_bold: "Barlow Condensed", sans-serif;
   --FF_cursive: "Barlow Condensed", sans-serif;
+
+  /* Logo */
+  --logo-top: 10px;
+  --logo-left: 10px;
+  --logo-w: 109px;
+  --logo-h: 30px;
+
+  /* Headline (Woda. / Lód. / Siup!) */
+  --main-txt-top: 245px;
+  --main-txt-left: 140px;
+  --main-txt-fs: 130px;
+  --main-txt-lh: 86px;
+
+  /* Sub headline */
+  --sub-txt-top: 465px;
+  --sub-txt-fs: 26px;
+  --sub-txt-lh: 20px;
+
+  /* CTA: the button, its pill and the shine mask all follow these 5 values */
+  --cta-top: 505px;
+  --cta-left: 20px;
+  --cta-w: 145px;
+  --cta-h: 40px;
+  --cta-fs: 18px;
+}
+
+/* ---------- Reset ---------- */
+.bannerSize {
+  width: var(--banner-w);
+  height: var(--banner-h);
 }
 
 * {
@@ -41,6 +80,7 @@ img {
   position: absolute;
 }
 
+/* ---------- Utilities ---------- */
 .visible {
   visibility: visible;
 }
@@ -155,12 +195,15 @@ img {
   justify-content: start;
 }
 
+/* ---------- Banner ---------- */
 #banner {
   overflow: hidden;
   cursor: pointer;
   transform-style: preserve-3d;
   perspective-origin: 50% 50%;
   perspective: 500px;
+  background-color: var(--banner-bg);
+  color: #000;
 }
 
 #banner:before {
@@ -216,10 +259,6 @@ img {
   overflow: hidden;
 }
 
-#cta {
-  width: 115px;
-}
-
 /* MARK: Masked lines
 */
 /* .masked-line {
@@ -238,10 +277,7 @@ img {
   transform: translateY(100%);
 } */
 
-/*    
-MARK: 🅰️fonts
-*/
-
+/* ---------- Fonts ---------- */
 @font-face {
   font-family: "Barlow Condensed";
   src: url("./BarlowCondensed-Regular.woff") format("woff");
@@ -265,6 +301,7 @@ MARK: 🅰️fonts
   font-display: swap;
 }
 
+/* ---------- Text styles ---------- */
 .fs-xs {
   font-size: 10px;
   line-height: 10px;
@@ -311,7 +348,7 @@ MARK: 🅰️fonts
 }
 
 .text-theme {
-  color: #e9fff3;
+  color: var(--txt-color);
 }
 
 .bg-white {
@@ -322,16 +359,12 @@ sup {
   font-size: 0.5em;
 }
 
-#banner {
-  background-color: var(--bgColor);
-  color: #000;
-}
-
+/* ---------- Banner elements ---------- */
 #logoSvg {
-  top: 10px;
-  left: 10px;
-  width: 109px;
-  height: 30px;
+  top: var(--logo-top);
+  left: var(--logo-left);
+  width: var(--logo-w);
+  height: var(--logo-h);
 }
 
 #logoSvg > img {
@@ -351,7 +384,7 @@ sup {
 #mainIMG1,
 #mainIMG2,
 #mainIMG3 {
-  height: 600px;
+  height: var(--banner-h);
 }
 
 #mainIMG3 {
@@ -364,30 +397,30 @@ sup {
 #mainTxt,
 #mainTxt2,
 #mainTxt3 {
-  left: 140px;
+  top: var(--main-txt-top);
+  left: var(--main-txt-left);
   right: 16px;
-  font-size: 130px;
-  line-height: 86px;
-  top: 245px;
+  font-size: var(--main-txt-fs);
+  line-height: var(--main-txt-lh);
 }
 
 #mainTxt3 {
-  color: #ffc39b;
+  color: var(--accent-color);
 }
 
 #subTxt {
-  top: 465px;
-  left: 10px;
+  top: var(--sub-txt-top);
+  left: var(--left-align);
   right: 8px;
-  font-size: 26px;
-  line-height: 20px;
+  font-size: var(--sub-txt-fs);
+  line-height: var(--sub-txt-lh);
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
   font-weight: 300;
 }
 
 #mainTxt4 {
   top: 10px;
-  left: 10px;
+  left: var(--left-align);
   right: 8px;
   font-size: 65px;
   line-height: 58px;
@@ -395,7 +428,7 @@ sup {
 
 #captionTxt {
   bottom: 10px;
-  left: 10px;
+  left: var(--left-align);
   right: 8px;
   text-transform: uppercase;
   font-size: 13px;
@@ -403,23 +436,6 @@ sup {
   letter-spacing: 0.5px;
 }
 
-#cta {
-  left: 20px;
-  top: 500px;
-  height: 30px;
-}
-
-#ctaTxt {
-  text-transform: capitalize;
-  font-size: 16px;
-  font-weight: 400;
-  font-family: var(--FF_bold);
-  line-height: 30px;
-  background-color: #ffb58b;
-  min-width: 115px;
-  border-radius: 999px;
-  color: black;
-}
 #dotSvg,
 #clickarea {
   top: 0;
@@ -428,6 +444,41 @@ sup {
 
 #dotSvg {
   pointer-events: none;
+}
+
+/* ---------- CTA ---------- */
+/* #cta is the single source of the button size (--cta-w x --cta-h).
+   The pill (#ctaTxt) and the shine mask fill it at 100%, so to resize
+   the whole button you only change the --cta-* variables in :root. */
+#cta {
+  top: var(--cta-top);
+  left: var(--cta-left);
+  width: var(--cta-w);
+  height: var(--cta-h);
+}
+
+#ctaTxt {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  white-space: nowrap;
+  text-transform: capitalize;
+  font-size: var(--cta-fs);
+  font-weight: 400;
+  font-family: var(--FF_bold);
+  line-height: var(--cta-h);
+  background-color: var(--cta-bg);
+  color: var(--cta-color);
+  border-radius: 999px;
+}
+
+/* Shine effect: the mask clips the moving glare to the pill shape */
+.shine-mask {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  mix-blend-mode: plus-lighter;
 }
 
 .shine {
@@ -439,6 +490,8 @@ sup {
   --skewx: -10deg;
   --duration: 1s;
 
+  width: 100%;
+  height: 100%;
   background-image: linear-gradient(
     var(--direction),
     rgba(var(--r), var(--g), var(--b), 0) 0%,
@@ -457,9 +510,7 @@ sup {
   -webkit-transition: none;
   transition: none;
 }
-.shine-mask {
-  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-}
+
 /* Use the :hover/:focus in case you want a JS-free version */
 #banner:hover > #cta .shine-mask .shine,
 #banner:focus > #cta .shine-mask .shine {
@@ -469,13 +520,6 @@ sup {
   /* animation effect */
   -webkit-transition: transform var(--duration) ease-out;
   transition: transform var(--duration) ease-out;
-}
-
-.shine-mask {
-  mix-blend-mode: plus-lighter !important;
-  width: 115px !important;
-  border-radius: 9999px !important;
-  overflow: hidden;
 }
 
 .debug::after {
