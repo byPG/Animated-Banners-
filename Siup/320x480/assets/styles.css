@@ -1,0 +1,550 @@
+/* =========================================================
+   FORMAT SETTINGS - change these values for a new banner size
+   (same variable names as in the other formats)
+   ========================================================= */
+:root {
+  /* Banner size */
+  --banner-w: 320px;
+  --banner-h: 480px;
+  --left-align: 10px;
+
+  /* Colors */
+  --banner-bg: #052f33;
+  --txt-color: #e9fff3;
+  --accent-color: #ffc39b;
+  --cta-bg: #ffb58b;
+  --cta-color: #000;
+
+  /* Fonts */
+  --FF_regular: "Barlow Condensed", sans-serif;
+  --FF_medium: "Barlow Condensed", sans-serif;
+  --FF_bold: "Barlow Condensed", sans-serif;
+  --FF_cursive: "Barlow Condensed", sans-serif;
+
+  /* Logo */
+  --logo-top: 10px;
+  --logo-left: 10px;
+  --logo-w: 109px;
+  --logo-h: 30px;
+
+  /* Headline (Woda. / Lód. / Siup!) */
+  --main-txt-top: 190px;
+  --main-txt-left: 140px;
+  --main-txt-fs: 130px;
+  --main-txt-lh: 86px;
+
+  /* Sub headline */
+  --sub-txt-top: 465px;
+  --sub-txt-fs: 26px;
+  --sub-txt-lh: 20px;
+
+  /* CTA: the button, its pill and the shine mask all follow these 5 values */
+  --cta-top: 505px;
+  --cta-left: 20px;
+  --cta-w: 145px;
+  --cta-h: 40px;
+  --cta-fs: 18px;
+}
+
+/* ---------- Reset ---------- */
+.bannerSize {
+  width: var(--banner-w);
+  height: var(--banner-h);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+*:before,
+*:after {
+  pointer-events: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a {
+  cursor: pointer;
+}
+
+sup {
+  top: -0.8em;
+}
+
+div,
+img {
+  position: absolute;
+}
+
+/* ---------- Utilities ---------- */
+.visible {
+  visibility: visible;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.absolute {
+  position: absolute !important;
+}
+
+.relative {
+  position: relative !important;
+}
+
+.hidden {
+  display: none;
+}
+
+.block {
+  display: block;
+}
+
+.inline-block {
+  display: inline-block;
+}
+
+.align-baseline {
+  vertical-align: baseline;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.bg-cover {
+  background-size: cover;
+}
+
+.bg-contain {
+  background-size: contain;
+}
+
+.bg-center {
+  background-position: center;
+}
+
+.bg-no-repeat {
+  background-repeat: no-repeat;
+}
+
+.bg-transparent {
+  background-color: transparent;
+}
+
+.bg-bottom {
+  background-position: bottom;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.underline {
+  text-decoration: underline;
+}
+
+.rounded {
+  border-radius: 9999px;
+}
+
+.flex {
+  display: flex;
+}
+
+.bottom-0 {
+  bottom: 0;
+}
+
+.right-0 {
+  right: 0;
+}
+
+.flex-centered {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.flex-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: start;
+}
+
+/* ---------- Banner ---------- */
+#banner {
+  overflow: hidden;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  perspective-origin: 50% 50%;
+  perspective: 500px;
+  background-color: var(--banner-bg);
+  color: #000;
+}
+
+#banner:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 1px solid #808080;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.full-size {
+  width: 100%;
+  height: 100%;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.full-height {
+  height: 100%;
+}
+
+.box {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+}
+
+.retina {
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+[id$="_container"],
+.container,
+[id$="_mask"],
+.mask {
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[id$="_mask"],
+.mask {
+  overflow: hidden;
+}
+
+/* MARK: Masked lines
+*/
+/* .masked-line {
+  display: flex;
+  flex-direction: column;
+}
+
+.masked-line > span {
+  display: inline-block;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.masked-line > span > span {
+  display: inline-block;
+  -webkit-transform: translateY(100%);
+  transform: translateY(100%);
+} */
+
+/* ---------- Fonts ---------- */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("./BarlowCondensed-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("./BarlowCondensed-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("./BarlowCondensed-Italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- Text styles ---------- */
+.fs-xs {
+  font-size: 10px;
+  line-height: 10px;
+}
+
+.fs-sm {
+  font-size: 16px;
+  line-height: 16px;
+}
+
+.fs-md {
+  font-size: 23px;
+  line-height: 25px;
+}
+
+.fs-lg {
+  font-size: 22px;
+  line-height: 24px;
+}
+
+.ff-regular {
+  font-family: var(--FF_regular);
+  font-weight: 400;
+}
+
+.ff-medium {
+  font-family: var(--FF_medium);
+  font-weight: 500;
+}
+
+.ff-bold {
+  font-family: var(--FF_bold);
+  font-weight: 700;
+}
+
+.ff-cursive {
+  font-family: var(--FF_cursive);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.text-black {
+  color: #000000;
+}
+
+.text-theme {
+  color: var(--txt-color);
+}
+
+.bg-white {
+  background-color: #ffffff;
+}
+
+sup {
+  font-size: 0.5em;
+}
+
+/* ---------- Banner elements ---------- */
+#logoSvg {
+  top: var(--logo-top);
+  left: var(--logo-left);
+  width: var(--logo-w);
+  height: var(--logo-h);
+}
+
+#logoSvg > img {
+  display: block;
+  height: 80%;
+  object-fit: contain;
+}
+
+.star {
+  font-family: "Roboto";
+  font-weight: normal;
+  line-height: 1.4;
+  font-size: 50%;
+  vertical-align: top;
+}
+
+#mainIMG1,
+#mainIMG2,
+#mainIMG3 {
+  height: var(--banner-h);
+}
+
+#mainIMG3 {
+  top: -70px;
+  left: 125px;
+  right: 0;
+  width: 60%;
+}
+
+#mainTxt,
+#mainTxt2,
+#mainTxt3 {
+  top: var(--main-txt-top);
+  left: var(--main-txt-left);
+  right: 16px;
+  font-size: var(--main-txt-fs);
+  line-height: var(--main-txt-lh);
+}
+
+#mainTxt3 {
+  color: var(--accent-color);
+}
+
+#subTxt {
+  top: var(--sub-txt-top);
+  left: var(--left-align);
+  right: 8px;
+  font-size: var(--sub-txt-fs);
+  line-height: var(--sub-txt-lh);
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+  font-weight: 300;
+}
+
+#mainTxt4 {
+  top: 10px;
+  left: var(--left-align);
+  right: 10px;
+  font-size: 65px;
+  line-height: 58px;
+}
+
+#captionTxt {
+  bottom: 10px;
+  left: var(--left-align);
+  right: 8px;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+#dotSvg,
+#clickarea {
+  top: 0;
+  left: 0;
+}
+
+#dotSvg {
+  pointer-events: none;
+}
+
+/* ---------- CTA ---------- */
+/* #cta is the single source of the button size (--cta-w x --cta-h).
+   The pill (#ctaTxt) and the shine mask fill it at 100%, so to resize
+   the whole button you only change the --cta-* variables in :root. */
+#cta {
+  top: var(--cta-top);
+  left: var(--cta-left);
+  width: var(--cta-w);
+  height: var(--cta-h);
+}
+
+#ctaTxt {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  white-space: nowrap;
+  font-size: var(--cta-fs);
+  font-weight: 400;
+  font-family: var(--FF_bold);
+  line-height: var(--cta-h);
+  background-color: var(--cta-bg);
+  color: var(--cta-color);
+  border-radius: 999px;
+}
+
+/* Shine effect: the mask clips the moving glare to the pill shape */
+.shine-mask {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  mix-blend-mode: plus-lighter;
+}
+
+.shine {
+  --opacity: 0.5;
+  --r: 255;
+  --g: 255;
+  --b: 255;
+  --direction: to right;
+  --skewx: -10deg;
+  --duration: 1s;
+
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(
+    var(--direction),
+    rgba(var(--r), var(--g), var(--b), 0) 0%,
+    rgba(var(--r), var(--g), var(--b), 0) 25%,
+    rgba(var(--r), var(--g), var(--b), var(--opacity)) 50%,
+    rgba(var(--r), var(--g), var(--b), 0) 75%,
+    rgba(var(--r), var(--g), var(--b), 0) 100%
+  );
+  /* transform-origin for the slant */
+  -webkit-transform-origin: center center;
+  transform-origin: center center;
+  /* position the shine to the left */
+  -webkit-transform: skewX(var(--skewx)) translateX(-100%);
+  transform: skewX(var(--skewx)) translateX(-100%);
+  /* animation effect only on :hover so it does not rewind on mouse out */
+  -webkit-transition: none;
+  transition: none;
+}
+
+/* Use the :hover/:focus in case you want a JS-free version */
+#banner:hover > #cta .shine-mask .shine,
+#banner:focus > #cta .shine-mask .shine {
+  /* position the shine to the right */
+  -webkit-transform: skewX(var(--skewx)) translateX(100%);
+  transform: skewX(var(--skewx)) translateX(100%);
+  /* animation effect */
+  -webkit-transition: transform var(--duration) ease-out;
+  transition: transform var(--duration) ease-out;
+}
+
+.debug::after {
+  content: "Pink: 25%, Green: 10%";
+  font-size: 9px !important;
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  font-weight: bold !important;
+  color: #000 !important;
+  text-shadow: 1px 1px 0px #ffffff;
+  position: absolute !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999999;
+  background-color: transparent;
+  opacity: 0.8;
+  background-image:
+    linear-gradient(fuchsia 1px, transparent 1px),
+    linear-gradient(90deg, fuchsia 1px, transparent 1px),
+    linear-gradient(chartreuse 1px, transparent 1px),
+    linear-gradient(90deg, chartreuse 1px, transparent 1px);
+  background-size:
+    25% 25%,
+    25% 25%,
+    10% 10%,
+    10% 10%;
+}
