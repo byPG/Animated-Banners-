@@ -10,7 +10,7 @@ const data = {
     mainTxt3: "Siup!",
     mainTxt4: "Woda.<br> Lód.<br> <span style='color: #ffc39b;'>Siup!</span>",
     dotSvg: "assets/kropka.svg",
-    subTxt: "Syrop malinowy z limonką",
+    subTxt: "Syrop<br> malinowy<br> z limonką",
     ctaTxt: "Wybierz smak",
     duration: 12
 };
@@ -19,7 +19,7 @@ const data = {
 const setup = () => {
     gsap.set(["#mainTxt4", "#subTxt", "#mainIMG3"], {opacity: 0});
     gsap.set("#mainIMG2", {clipPath: "circle(0% at 50% 100%)"});
-    gsap.set(["#mainTxt", "#mainTxt2", "#mainTxt3"], {x: 160});
+    gsap.set(["#mainTxt", "#mainTxt2", "#mainTxt3"], {x: 180});
     gsap.set("#cta", {scale:0});
 };
 
@@ -38,7 +38,7 @@ const animation = tl => {
     .to("#mainTxt2", {delay: 0.4, x: -430, duration: 0.1, ease: "power.inOut"})
     .to("#mainTxt3", {x: -130, duration: 0.1, ease: "power.inOut"}, "INTRO3")
     .to("#mainTxt3", {delay: 0.4, x: -430, duration: 0.1, ease: "power.inOut"})
-    .to(["#logoSvg"], {opacity: 0, duration: 0.1}, "INTRO3+=0.3")
+    .to(["#logoSvg", "#captionTxt"], {opacity: 0, duration: 0.1}, "INTRO3+=0.3")
     .to(["#mainTxt4", "#subTxt", "#mainIMG3"], {opacity: 1, duration: 0.2}, "HEADLINE")
     .to("#mainIMG2", {clipPath: "circle(150% at 50% 100%)", duration: 0.3}, "HEADLINE+=0.2" )
     .to("#cta", {scale: 1, duration: 0.3, ease: "back.out(1.5)"}, "CTA" )

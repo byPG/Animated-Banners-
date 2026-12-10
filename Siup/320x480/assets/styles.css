@@ -28,21 +28,21 @@
   --logo-h: 30px;
 
   /* Headline (Woda. / Lód. / Siup!) */
-  --main-txt-top: 190px;
+  --main-txt-top: 170px;
   --main-txt-left: 140px;
   --main-txt-fs: 130px;
   --main-txt-lh: 86px;
 
   /* Sub headline */
-  --sub-txt-top: 465px;
-  --sub-txt-fs: 26px;
-  --sub-txt-lh: 20px;
+  --sub-txt-top: 330px;
+  --sub-txt-fs: 22px;
+  --sub-txt-lh: 24px;
 
   /* CTA: the button, its pill and the shine mask all follow these 5 values */
-  --cta-top: 505px;
-  --cta-left: 20px;
-  --cta-w: 145px;
-  --cta-h: 40px;
+  --cta-top: 425px;
+  --cta-left: 10px;
+  --cta-w: 130px;
+  --cta-h: 35px;
   --cta-fs: 18px;
 }
 
