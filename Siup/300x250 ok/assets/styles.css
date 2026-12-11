@@ -13,7 +13,7 @@
   --txt-color: #e9fff3;
   --accent-color: #ffc39b;
   --cta-bg: #ffb58b;
-  --cta-color: #000;
+  --cta-color: #052f33;
 
   /* Fonts */
   --FF_regular: "Barlow Condensed", sans-serif;
@@ -34,15 +34,15 @@
   --main-txt-lh: 86px;
 
   /* Sub headline */
-  --sub-txt-top: 170px;
+  --sub-txt-top: 159px;
   --sub-txt-fs: 17px;
   --sub-txt-lh: 19px;
 
   /* CTA: the button, its pill and the shine mask all follow these 5 values */
-  --cta-top: 215px;
+  --cta-top: 207px;
   --cta-left: 10px;
   --cta-w: 110px;
-  --cta-h: 25px;
+  --cta-h: 30px;
   --cta-fs: 14px;
 }
 
@@ -419,15 +419,15 @@ sup {
 }
 
 #mainTxt4 {
-  top: 5px;
+  top: 2px;
   left: var(--left-align);
   right: 8px;
   font-size: 60px;
-  line-height: 52px;
+  line-height: 48px;
 }
 
 #captionTxt {
-  bottom: 10px;
+  bottom: 4px;
   left: var(--left-align);
   right: 10px;
   text-transform: uppercase;
@@ -463,7 +463,7 @@ sup {
   text-align: center;
   white-space: nowrap;
   font-size: var(--cta-fs);
-  font-weight: 400;
+  font-weight: 600;
   font-family: var(--FF_bold);
   line-height: var(--cta-h);
   background-color: var(--cta-bg);
