@@ -38,8 +38,8 @@ const animation = tl => {
     .to("#mainTxt2", {delay: 0.4, x: -430, duration: 0.1, ease: "power.inOut"})
     .to("#mainTxt3", {x: -130, duration: 0.1, ease: "power.inOut"}, "INTRO3")
     .to("#mainTxt3", {delay: 0.4, x: -430, duration: 0.1, ease: "power.inOut"})
-    .to(["#logoSvg"], {opacity: 0, duration: 0.1}, "INTRO3+=0.3")
-    .to(["#mainTxt4", "#subTxt", "#mainIMG3"], {opacity: 1, duration: 0.2}, "HEADLINE")
+    .to(["#logoSvg", "#captionTxt"], {opacity: 0, duration: 0.1}, "INTRO3+=0.3")
+    .to(["#mainTxt4","#mainIMG3", "#subTxt"], {opacity: 1, duration: 0.2}, "HEADLINE")
     .to("#mainIMG2", {clipPath: "circle(150% at 50% 100%)", duration: 0.3}, "HEADLINE+=0.2" )
     .to("#cta", {scale: 1, duration: 0.3, ease: "back.out(1.5)"}, "CTA" )
     .to("#cta", {keyframes:{

@@ -34,16 +34,16 @@
   --main-txt-lh: 86px;
 
   /* Sub headline */
-  --sub-txt-top: 465px;
-  --sub-txt-fs: 26px;
+  --sub-txt-top: 500px;
+  --sub-txt-fs: 22px;
   --sub-txt-lh: 20px;
 
   /* CTA: the button, its pill and the shine mask all follow these 5 values */
-  --cta-top: 505px;
+  --cta-top: 535px;
   --cta-left: 10px;
-  --cta-w: 150px;
-  --cta-h: 45px;
-  --cta-fs: 18px;
+  --cta-w: 155px;
+  --cta-h: 40px;
+  --cta-fs: 20px;
 }
 
 /* ---------- Reset ---------- */
@@ -388,10 +388,10 @@ sup {
 }
 
 #mainIMG3 {
-  top: -140px;
-  left: 62px;
+  top: -90px;
+  left: 80px;
   right: 0;
-  width: 60%;
+  width: 57%;
 }
 
 #mainTxt,
@@ -419,11 +419,11 @@ sup {
 }
 
 #mainTxt4 {
-  top: 10px;
+  top: 5px;
   left: var(--left-align);
   right: 8px;
-  font-size: 65px;
-  line-height: 58px;
+  font-size: 105px;
+  line-height: 85px;
 }
 
 #captionTxt {
